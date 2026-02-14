@@ -1,0 +1,307 @@
+body{
+margin:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:radial-gradient(circle,#7a1f3d,#2a001a);
+overflow:hidden;
+font-family:Arial;
+}
+
+
+.caja{
+  position: relative;
+  width: 200px;
+  height: 180px;
+  cursor: pointer;
+
+  z-index: 5;
+
+}
+
+.cuerpo{
+position:absolute;
+bottom:0;
+width:200px;
+height:140px;
+background:#ff4d6d;
+border-radius:12px;
+}
+
+.tapa{
+position:absolute;
+top:0;
+width:200px;
+height:60px;
+background:#ff758f;
+border-radius:12px;
+transform-origin:left bottom;
+transition:0.7s;
+}
+
+.abierta .tapa{
+transform:rotate(-110deg);
+}
+
+
+.oso{
+font-size:40px;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+
+.nombre-flotando{
+position:absolute;
+top:15%;
+color:white;
+font-size:28px;
+}
+
+
+.burbuja{
+position:fixed;
+background:white;
+padding:10px 16px;
+border-radius:20px;
+font-size:14px;
+animation:flotar 5s linear forwards;
+}
+
+@keyframes flotarFoto{
+
+  0%{
+
+    transform: translate(0,0);
+
+    opacity:0;
+
+  }
+
+  10%{
+
+    opacity:1;
+
+  }
+
+  100%{
+
+    transform:
+      translate(
+        var(--x),
+        var(--y)
+      );
+
+    opacity:0;
+
+  }
+
+}
+
+
+
+.foto-corazon {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  position: fixed;
+  animation: flotarFoto 8s ease-in-out forwards;
+  cursor: pointer;
+  clip-path: polygon(
+    50% 90%, 90% 55%, 90% 30%, 75% 15%, 50% 30%, 25% 15%, 10% 30%, 10% 55%
+  );
+  transition: transform 0.5s ease;
+}
+
+@keyframes flotarFoto {
+  0% {
+    transform: translate(0, 0) scale(0.9);
+    opacity: 0;
+  }
+  10% { opacity: 1; }
+  50% { transform: translate(var(--x), var(--y)) scale(1.05); opacity: 1; }
+  100% { transform: translate(var(--x), var(--y)) scale(1); opacity: 0; }
+}
+
+
+
+
+.corazon {
+  position: fixed;
+  font-size: 20px;
+  pointer-events: none;
+  animation: flotarCorazon 4s ease-in-out infinite;
+}
+
+@keyframes flotarCorazon {
+  0%   { transform: translateY(0) rotate(0deg); opacity: 1; }
+  25%  { transform: translateY(-15px) rotate(10deg); opacity: 0.9; }
+  50%  { transform: translateY(-30px) rotate(-10deg); opacity: 1; }
+  75%  { transform: translateY(-15px) rotate(10deg); opacity: 0.9; }
+  100% { transform: translateY(0) rotate(0deg); opacity: 1; }
+}
+
+
+
+.particula{
+
+position: fixed;
+
+width: 6px;
+height: 6px;
+
+border-radius: 50%;
+
+
+background: radial-gradient(circle, 
+#ffffff 0%, 
+#ffd700 30%, 
+#ff69b4 60%, 
+transparent 80%
+);
+
+box-shadow:
+0 0 6px #fff,
+0 0 12px #ffd700,
+0 0 18px #ff69b4;
+
+animation: glitter 1.5s ease-out forwards;
+
+}
+@keyframes glitter{
+
+0%{
+transform: translate(0,0) scale(1);
+opacity:1;
+}
+
+50%{
+transform:
+translate(var(--x), var(--y))
+scale(1.3);
+opacity:1;
+}
+
+100%{
+transform:
+translate(var(--x), var(--y))
+scale(0.3);
+opacity:0;
+}
+
+}
+
+
+@keyframes polvo{
+0%{
+transform:translate(0,0);
+opacity:1;
+}
+100%{
+transform:translate(var(--x),var(--y));
+opacity:0;
+}
+}
+@keyframes flotar{
+  0%{
+    transform: translateY(0);
+    opacity: 1;
+  }
+  100%{
+    transform: translateY(-600px);
+    opacity: 0;
+  }
+}
+
+.papelito{
+  position: fixed;
+  bottom: 30px;
+  right: 150px;
+  font-size: 40px;
+  cursor: pointer;
+  z-index: 10;
+  animation: flotarPapel 3s ease-in-out infinite;
+}
+
+@keyframes flotarPapel{
+  0%{ transform: translateY(0); }
+  50%{ transform: translateY(-10px); }
+  100%{ transform: translateY(0); }
+}
+
+
+.carta {
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+
+
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0);
+
+  width: 500px;
+  height: 320px;
+  padding: 5px;
+
+  background: white;
+  color: black;
+
+  border-radius: 12px;
+
+  box-shadow: 0 0 25px rgba(0,0,0,0.4);
+
+  z-index: 999999;
+
+  transition: transform 0.4s ease;
+}
+
+.carta.abierta {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+
+
+.carta.activa{
+  opacity: 1;
+  pointer-events: auto;
+}
+
+
+.carta-contenido {
+  text-align: center;       
+  padding: 20px;
+  display: flex;            
+  flex-direction: column;   
+  justify-content: center;  
+  height: 100%;             
+}
+
+
+@keyframes abrirCarta{
+  from{
+    transform: scale(0.5);
+    opacity: 0;
+  }
+  to{
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.papelito {
+  animation: flotarPapel 3s ease-in-out infinite alternate;
+}
+
+@keyframes flotarPapel {
+  0% { transform: translate(-50%, -50%) translateY(0); }
+  50% { transform: translate(-50%, -50%) translateY(-12px); }
+  100% { transform: translate(-50%, -50%) translateY(0); }
+}
+
+
+.corazon {
+  animation: flotar 3s ease-in-out forwards;
+}
